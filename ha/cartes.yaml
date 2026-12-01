@@ -1,0 +1,39 @@
+# Cartes de tableau de bord pour la baguette (necessite ha/baguette.yaml).
+# Tableau de bord > Modifier > Ajouter une carte > Manuel : coller UNE des cartes ci-dessous.
+
+# ---------------------------------------------------------------- Dernier sort
+type: markdown
+title: Dernier sort
+content: >
+  {% set e = 'sensor.baguette_dernier_sort' %}
+  {% set p = state_attr(e, 'entity_picture') %}
+  {% if p %}<img src="{{ p }}" width="140" align="right">{% endif %}
+
+  ## 🪄 {{ states(e) }}
+
+  {% if state_attr(e, 'cast_at') %}
+  {{ relative_time(as_datetime(state_attr(e, 'cast_at'))) }}
+  · confiance {{ state_attr(e, 'confidence') }} %
+  {% if state_attr(e, 'aimed') %}· visée {{ state_attr(e, 'pitch') | round(0) }}°{% endif %}
+
+  Batterie {{ state_attr(e, 'battery') }} V
+  {% endif %}
+
+---
+# ---------------------------------------------------------------- Galerie des sorts
+type: markdown
+title: Sorts de la baguette
+content: >
+  {% set spells = state_attr('sensor.baguette_sorts', 'spells') or {} %}
+  {% if spells %}
+  <table><tr>
+  {% for name, img in spells.items() %}
+  <td align="center"><img src="{{ img }}" width="110"><br><b>{{ name }}</b></td>
+  {% if loop.index % 3 == 0 and not loop.last %}</tr><tr>{% endif %}
+  {% endfor %}
+  </tr></table>
+
+  Point vert : départ du geste. Flèche : arrivée. Vu de derrière toi.
+  {% else %}
+  Aucun sort reçu : secoue la baguette pour la réveiller, elle enverra son catalogue.
+  {% endif %}

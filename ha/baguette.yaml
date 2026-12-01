@@ -1,0 +1,67 @@
+# Baguette magique C3 : paquet Home Assistant (aucune integration a installer).
+#
+# Installation :
+#   1. configuration.yaml :   homeassistant:
+#                               packages: !include_dir_named packages
+#   2. copier ce fichier dans /config/packages/baguette.yaml, puis redemarrer Home Assistant ;
+#   3. dans la page de la baguette (Reglages > Webhook) :
+#        http://homeassistant.local:8123/api/webhook/baguette
+#
+# La baguette envoie deux evenements au meme webhook :
+#   - "spell"   a chaque sort reconnu ;
+#   - "catalog" a chaque reveil (des qu'elle est inactive) et apres chaque nouvel entrainement :
+#     la liste complete des sorts avec leur dessin. Un sort ajoute apparait, un sort supprime
+#     disparait.
+#
+# Entites creees :
+#   sensor.baguette_sorts         nombre de sorts ; attribut "spells" = {nom: image}
+#   sensor.baguette_dernier_sort  dernier sort lance, avec son dessin comme image d'entite
+#
+# Les automatisations existantes avec un declencheur Webhook "baguette" continuent de marcher :
+# plusieurs declencheurs peuvent partager le meme webhook.
+
+template:
+  - trigger:
+      - platform: webhook
+        webhook_id: baguette
+        allowed_methods: [POST]
+        local_only: true
+    sensor:
+      - name: Baguette sorts
+        unique_id: baguette_c3_catalogue
+        icon: mdi:magic-staff
+        state: >
+          {% if trigger.json.event == 'catalog' %}{{ trigger.json.spells | count }}
+          {% else %}{{ this.state | int(0) }}{% endif %}
+        attributes:
+          spells: >
+            {% if trigger.json.event == 'catalog' %}{{ trigger.json.spells }}
+            {% else %}{{ this.attributes.get('spells', {}) }}{% endif %}
+          updated: >
+            {% if trigger.json.event == 'catalog' %}{{ now().isoformat() }}
+            {% else %}{{ this.attributes.get('updated') }}{% endif %}
+
+      - name: Baguette dernier sort
+        unique_id: baguette_c3_dernier_sort
+        icon: mdi:auto-fix
+        state: >
+          {% if trigger.json.event == 'spell' %}{{ trigger.json.spell }}
+          {% elif this.state not in ['unknown', 'unavailable'] %}{{ this.state }}
+          {% else %}aucun{% endif %}
+        picture: >
+          {% set cat = trigger.json.spells if trigger.json.event == 'catalog'
+                       else (state_attr('sensor.baguette_sorts', 'spells') or {}) %}
+          {% set s = trigger.json.spell if trigger.json.event == 'spell' else this.state %}
+          {{ cat[s] if s in cat else none }}
+        attributes:
+          confidence: >
+            {{ (trigger.json.confidence * 100) | round(0) if trigger.json.event == 'spell'
+               else this.attributes.get('confidence') }}
+          pitch: >
+            {{ trigger.json.get('pitch') if trigger.json.event == 'spell' else this.attributes.get('pitch') }}
+          aimed: >
+            {{ trigger.json.aimed if trigger.json.event == 'spell' else this.attributes.get('aimed') }}
+          battery: >
+            {{ trigger.json.battery if trigger.json.event == 'spell' else this.attributes.get('battery') }}
+          cast_at: >
+            {{ now().isoformat() if trigger.json.event == 'spell' else this.attributes.get('cast_at') }}

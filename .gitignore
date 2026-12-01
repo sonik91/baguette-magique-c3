@@ -1,0 +1,7 @@
+firmware/.pio/
+__pycache__/
+*.pyc
+hardware/cad/exports/preview/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/

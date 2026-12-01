@@ -1,0 +1,36 @@
+name: Release
+
+# Pousser un tag vX.Y.Z (identique à FW_VERSION et à la version du manifest) :
+# compile le firmware et publie la release avec firmware.bin. L'entité « mise à jour » de
+# Home Assistant la propose ensuite et l'installe par Wi-Fi.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Vérifier les numéros de version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "#define FW_VERSION \"$v\"" firmware/src/config.h || { echo "FW_VERSION ne vaut pas $v"; exit 1; }
+          grep -q "\"version\": \"$v\"" custom_components/baguette_c3/manifest.json || { echo "manifest.json ne vaut pas $v"; exit 1; }
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      - name: Compiler le firmware
+        run: |
+          pio run -d firmware -e usb
+          cp firmware/.pio/build/usb/firmware.bin firmware.bin
+      - name: Publier la release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: firmware.bin
+          generate_release_notes: true

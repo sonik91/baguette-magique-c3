@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Baguette magique C3",
+        "description": "Adresse de la baguette (réveillée : secoue-la juste avant).",
+        "data": {
+          "host": "Adresse"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Baguette découverte",
+        "description": "Ajouter la baguette **{name}** ({host}) ? Home Assistant la reliera lui-même à son webhook."
+      }
+    },
+    "error": {
+      "cannot_connect": "Baguette injoignable : vérifie l'adresse et secoue-la pour la réveiller."
+    },
+    "abort": {
+      "already_configured": "Cette baguette est déjà configurée.",
+      "not_a_wand": "Appareil non reconnu.",
+      "firmware_too_old": "Firmware trop ancien : mets à jour la baguette (0.2.0 ou plus)."
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "spell_cast": "{subtype} lancé",
+      "any_spell_cast": "Un sort lancé"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_spell": {
+        "name": "Dernier sort"
+      },
+      "battery_voltage": {
+        "name": "Tension batterie"
+      },
+      "battery_level": {
+        "name": "Batterie"
+      },
+      "model": {
+        "name": "Sorts du modèle"
+      },
+      "last_seen": {
+        "name": "Dernier contact"
+      }
+    },
+    "binary_sensor": {
+      "awake": {
+        "name": "Réveillée"
+      }
+    },
+    "event": {
+      "spell": {
+        "name": "Sort"
+      }
+    },
+    "image": {
+      "spell_image": {
+        "name": "Sort {spell}"
+      }
+    },
+    "switch": {
+      "learning": {
+        "name": "Mode apprentissage"
+      }
+    },
+    "text": {
+      "learn_label": {
+        "name": "Geste à enregistrer"
+      }
+    },
+    "button": {
+      "sleep": {
+        "name": "Mettre en veille"
+      },
+      "led_test": {
+        "name": "Tester la LED"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  }
+}

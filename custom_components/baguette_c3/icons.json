@@ -1,0 +1,48 @@
+{
+  "entity": {
+    "sensor": {
+      "last_spell": {
+        "default": "mdi:auto-fix"
+      },
+      "model": {
+        "default": "mdi:brain"
+      }
+    },
+    "binary_sensor": {
+      "awake": {
+        "default": "mdi:sleep",
+        "state": {
+          "on": "mdi:magic-staff"
+        }
+      }
+    },
+    "event": {
+      "spell": {
+        "default": "mdi:magic-staff"
+      }
+    },
+    "image": {
+      "spell_image": {
+        "default": "mdi:draw"
+      }
+    },
+    "switch": {
+      "learning": {
+        "default": "mdi:school"
+      }
+    },
+    "text": {
+      "learn_label": {
+        "default": "mdi:label"
+      }
+    },
+    "button": {
+      "sleep": {
+        "default": "mdi:power-sleep"
+      },
+      "led_test": {
+        "default": "mdi:led-on"
+      }
+    }
+  }
+}

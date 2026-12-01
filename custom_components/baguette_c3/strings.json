@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Magic wand C3",
+        "description": "Wand address (awake: shake it right before).",
+        "data": {
+          "host": "Host"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Wand discovered",
+        "description": "Add the wand **{name}** ({host})? Home Assistant will link it to its webhook."
+      }
+    },
+    "error": {
+      "cannot_connect": "Wand unreachable: check the address and shake it to wake it up."
+    },
+    "abort": {
+      "already_configured": "This wand is already configured.",
+      "not_a_wand": "Unrecognized device.",
+      "firmware_too_old": "Firmware too old: update the wand (0.2.0 or later)."
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "spell_cast": "{subtype} cast",
+      "any_spell_cast": "Any spell cast"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_spell": {
+        "name": "Last spell"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "battery_level": {
+        "name": "Battery"
+      },
+      "model": {
+        "name": "Model spells"
+      },
+      "last_seen": {
+        "name": "Last seen"
+      }
+    },
+    "binary_sensor": {
+      "awake": {
+        "name": "Awake"
+      }
+    },
+    "event": {
+      "spell": {
+        "name": "Spell"
+      }
+    },
+    "image": {
+      "spell_image": {
+        "name": "Spell {spell}"
+      }
+    },
+    "switch": {
+      "learning": {
+        "name": "Learning mode"
+      }
+    },
+    "text": {
+      "learn_label": {
+        "name": "Gesture to record"
+      }
+    },
+    "button": {
+      "sleep": {
+        "name": "Go to sleep"
+      },
+      "led_test": {
+        "name": "Test LED"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  }
+}
