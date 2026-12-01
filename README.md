@@ -1,3 +1,5 @@
+<img src="custom_components/baguette_c3/brand/icon@2x.png" alt="" width="110" align="right">
+
 # Baguette magique C3
 
 Baguette connectée en Wi-Fi : elle reconnaît des gestes (sorts) et les envoie à **Alexa /
@@ -129,6 +131,8 @@ Le mode apprentissage s'active de plusieurs façons :
 ## Intégrations
 
 ### Home Assistant (intégration HACS)
+
+Il faut **Home Assistant 2026.3 ou plus récent** pour voir l'icône de l'intégration (elle est fournie dans `brand/`, sans passer par le dépôt *brands*).
 
 [![Ouvrir dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sonik91&repository=baguette-magique-c3&category=integration)
 
